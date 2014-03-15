@@ -2,14 +2,6 @@ The docrep wire protocol uses [[msgpack|http://msgpack.org]] as its serialisatio
 
 This is the description for wire protocol version 2.
 
-
-## Changes in this version
-
-* Added `<wire_version>`
-* Added `IS_SELF_POINTER`
-* Added `IS_COLLECTION`
-* Updated value for `IS_SLICE` key to be `nil` instead of `true`
-
 ## Notation
 
 * `{ key : val }` means a map, where each key is of type `key` and each value is of type `val`
@@ -23,7 +15,7 @@ This is the description for wire protocol version 2.
 <wire> ::= <doc>*
 <doc>  ::= <wire_version> <klasses> <stores> <doc_instance> <instances_groups>
 
-<wire_version> ::= UINT # version number of the wire protocol
+<wire_version> ::= unsigned_int  # version number of the wire protocol
 
 <klasses>     ::= [ <klass> ]
 <klass>       ::= ( <klass_name>, <fields> )
@@ -49,9 +41,9 @@ This is the description for wire protocol version 2.
 
 <instances_groups> ::= <instances_group>*  # there will be one for each store. the i'th instances_group belongs to the i'th store
 <instances_group>  ::= <instances_nbytes> <instances>
-<instances_nbytes> ::= unsigned_int # number of bytes on the stream to store <instances>
-<instances>        ::= <instance>     # if this is a singleton instance of the current type
-<instances>        ::= [ <instance> ] # otherwise
+<instances_nbytes> ::= unsigned_int    # number of bytes on the stream to store <instances>
+<instances>        ::= <instance>      # if this is a singleton instance of the current type
+<instances>        ::= [ <instance> ]  # otherwise
 <instance>         ::= { <field_id> : <obj_val> }
 <obj_val>          ::= msgpack object, dependant on the type of the field
 ```
@@ -59,3 +51,17 @@ This is the description for wire protocol version 2.
 Here, `klass_id` and `field_id` are unsigned integers, and represent the index into the `klasses` and `fields` arrays respectively.
 
 Semantically, slices are always `(inclusive, exclusive)`, and are stored on the wire as `(start point, length)` rather than `(start point, end point)`.
+
+
+## Versions
+
+### Changes in this version
+
+* Added `<wire_version>`
+* Added `IS_SELF_POINTER`
+* Added `IS_COLLECTION`
+* Updated value for `IS_SLICE` key to be `nil` instead of `true`
+
+### Previous versions
+
+* [[Docrep Wire Protocol v1]]

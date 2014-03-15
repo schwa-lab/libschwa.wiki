@@ -1,3 +1,3 @@
 Welcome to the libschwa wiki!
 
-* [[Wire Protocol]]
+* [[Docrep Wire Protocol]]

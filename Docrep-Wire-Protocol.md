@@ -1,23 +1,23 @@
-This is the wire description for protocol version 2.
+The docrep wire protocol uses [[msgpack|http://msgpack.org]] as its serialisation protocol. Data types and specific values mentioned in this protocol are defined in the msgpack specification.
 
-The docrep wire protocol uses [[msgpack|http://msgpack.org]] as its serialisation protocol.
+This is the description for wire protocol version 2.
 
 
-h2. Changes in this version
+## Changes in this version
 
 * Added `<wire_version>`
 * Added `IS_SELF_POINTER`
 * Added `IS_COLLECTION`
 * Updated value for `IS_SLICE` key to be `nil` instead of `true`
 
-h2. Notation
+## Notation
 
 * `{ key : val }` means a map, where each key is of type `key` and each value is of type `val`
 * `[ val ]` means a variable length array, where each value is of type `val`
 * `( val_0, val_1, ..., val_n )` means a fixed-length array, where each values type is explicitly defined
 * `x*` means the type `x` is repeated zero to many times
 
-h2. Definition
+## Definition
 
 ```
 <wire> ::= <doc>*
@@ -27,29 +27,29 @@ h2. Definition
 
 <klasses>     ::= [ <klass> ]
 <klass>       ::= ( <klass_name>, <fields> )
-<klass_name>  ::= STRING # the name of the annotation type. the name of the Document type is "__meta__"
+<klass_name>  ::= utf8_string  # the name of the annotation type. the name of the Document type is "__meta__"
 
 <fields>      ::= [ <field> ]
 <field>       ::= { <field_type> : <field_val> }
-<field_type>  ::= 0 # NAME => the name of the field
-<field_type>  ::= 1 # POINTER_TO => the <store_id> that this field points into
-<field_type>  ::= 2 # IS_SLICE => whether or not this field is a "Slice" field
-<field_type>  ::= 3 # IS_SELF_POINTER => whether or not this field is a self-pointer. IS_SELF_POINTER and POINTER_TO are mutually exclusive.
-<field_type>  ::= 4 # IS_COLLECTION => whether or not this field is a collection. IS_COLLECTION and IS_SLICE are mutually exclusive.
-<field_val>   ::= STRING # if <field_type> == NAME
-<field_val>   ::= UINT   # if <field_type> == POINTER_TO; a <store_id>
-<field_val>   ::= NIL    # if <field_type> ∈ {IS_SLICE, IS_SELF_POINTER, IS_COLLECTION}
+<field_type>  ::= 0  # NAME => the name of the field
+<field_type>  ::= 1  # POINTER_TO => the <store_id> that this field points into
+<field_type>  ::= 2  # IS_SLICE => whether or not this field is a "Slice" field
+<field_type>  ::= 3  # IS_SELF_POINTER => whether or not this field is a self-pointer. IS_SELF_POINTER and POINTER_TO are mutually exclusive.
+<field_type>  ::= 4  # IS_COLLECTION => whether or not this field is a collection. IS_COLLECTION and IS_SLICE are mutually exclusive.
+<field_val>   ::= utf8_string   # if <field_type> == NAME
+<field_val>   ::= unsigned_int  # if <field_type> == POINTER_TO; a <store_id>
+<field_val>   ::= nil           # if <field_type> ∈ {IS_SLICE, IS_SELF_POINTER, IS_COLLECTION}
 
 <stores>      ::= [ <store> ]
 <store>       ::= ( <store_name>, <klass_id>, <store_nelem> )
-<store_name>  ::= STRING # the serialised name for this store
-<store_nelem> ::= UINT   # the number of objects in this store
+<store_name>  ::= utf8_string   # the serialised name for this store
+<store_nelem> ::= unsigned_int  # the number of objects in this store
 
 <doc_instance> ::= <instances_nbytes> <instance>
 
-<instances_groups> ::= <instances_group>* # there will be one for each store. the i'th instances_group belongs to the i'th store
+<instances_groups> ::= <instances_group>*  # there will be one for each store. the i'th instances_group belongs to the i'th store
 <instances_group>  ::= <instances_nbytes> <instances>
-<instances_nbytes> ::= UINT # number of bytes on the stream to store <instances>
+<instances_nbytes> ::= unsigned_int # number of bytes on the stream to store <instances>
 <instances>        ::= <instance>     # if this is a singleton instance of the current type
 <instances>        ::= [ <instance> ] # otherwise
 <instance>         ::= { <field_id> : <obj_val> }

@@ -1,4 +1,4 @@
-The docrep wire protocol uses [[msgpack|http://msgpack.org]] as its serialisation protocol. Data types and specific values mentioned in this protocol are defined in the msgpack specification.
+The docrep wire protocol uses [[MessagePack|http://msgpack.org]] as its serialisation protocol. Data types and specific values mentioned in this protocol are defined in the MessagePack specification.
 
 This is the description for wire protocol version 2.
 

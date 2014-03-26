@@ -5,4 +5,5 @@ Welcome to the libschwa wiki!
 
 ## Development
 
+* [[Debugging]]
 * [[Using GDB with libtool]]

@@ -7,7 +7,7 @@ $ ./autoreconf.sh
 This runs the appropriate autotools command. Once you have a configure script, compile the source in debug mode (`-O0 -g -g3`). If you'd like the resultant binaries in one place, you might want to setup a temporary workspace to build libschwa into.
 
 ```bash
-$ D=/tmp/`whoami`/working
+$ D=/tmp/$(whoami)/working
 $ mkdir -p ${D}
 $ ./configure --enable-debug --prefix=${D}
 $ make

@@ -1,3 +1,5 @@
+## Building
+
 To generate the configure script initially, or any time that you change the build dependency structure, rerun `./autoreconf.sh`.
 
 ```bash
@@ -30,3 +32,7 @@ Lines of code can be counted using `make wc`. This excludes unittests and automa
 ```bash
 $ make wc
 ```
+
+## Branching
+
+This project uses the [nvie branching model](http://nvie.com/posts/a-successful-git-branching-model/). Please follow that branching model when creating feature branches.

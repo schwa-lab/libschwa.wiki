@@ -1,4 +1,4 @@
-The debug builds are linked against [gperftools](https://code.google.com/p/gperftools/wiki/GooglePerformanceTools) if they're installed on your system. If you'd like to not link against these libraries but they are installed on your system, update ./src/lib/Makefile.am and rerun ./autoreconf.sh.
+The debug builds are linked against [gperftools](https://code.google.com/p/gperftools/wiki/GooglePerformanceTools) if they're installed on your system. If you'd like to not link against these libraries but they are installed on your system, update `./src/lib/Makefile.am` and rerun `./autoreconf.sh`.
 
 ## Using GDB with libtool
 

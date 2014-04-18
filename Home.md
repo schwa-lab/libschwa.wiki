@@ -6,6 +6,11 @@ The distributed processing components and binaries are only built if [ZeroMQ](ht
 
 The debug builds are linked against [gperftools](https://code.google.com/p/gperftools/wiki/GooglePerformanceTools) if they're found on the system.
 
+## For Users
+
+* [[Installing]]
+
+
 ## For Developers
 
 * [[Development]]

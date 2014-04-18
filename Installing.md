@@ -1,10 +1,11 @@
-
 ## Homebrew
 ```bash
 $ brew install https://raw.githubusercontent.com/schwa-lab/libschwa/develop/dist/libschwa.rb
 ```
 
 ## From source
+
+Download the latest release from the [[releases page|https://github.com/schwa-lab/libschwa/releases/latest]].
 ```bash
 $ tar zxf libschwa-VERSION.tar.gz
 $ cd libschwa-VERSION

@@ -1,3 +1,5 @@
+The Unicode database can be found here: http://www.unicode.org/Public/6.3.0/ucd/
+
 ## Categories
 From `PropertyValueAliases.txt`:
 ```

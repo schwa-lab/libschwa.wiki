@@ -17,6 +17,7 @@ The debug builds are linked against [gperftools](https://code.google.com/p/gperf
 * [[Debugging]]
 * [[Releasing]]
 
-## Documentation
-* [[Docrep Wire Protocol]]
+## Internal Documentation
 
+* [[Docrep Wire Protocol]]
+* [[Unicode]]

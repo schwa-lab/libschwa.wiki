@@ -10,5 +10,5 @@ $ gdb --args ./src/apps/dr-count/dr-count -e -a -i test.dr -d 'doc.doc_id'
 
 To get around this, invoke the executable via libtool itself:
 ```bash
-$ libtool --mode=execute gdb --args ./src/apps/dr-count/dr-count -e -a -i test.dr -d 'doc.doc_id'
+$ ./libtool --mode=execute gdb --args ./src/apps/dr-count/dr-count -e -a -i test.dr -d 'doc.doc_id'
 ```

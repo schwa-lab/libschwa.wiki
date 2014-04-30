@@ -8,7 +8,7 @@ $ gdb --args ./src/apps/dr-count/dr-count -e -a -i test.dr -d 'doc.doc_id'
 "src/apps/dr-count/dr-count": not in executable format: File format not recognised
 ```
 
-To get around this, invoke the executable via libtool itself:
+To get around this, invoke the executable via libtool itself (the system libtool wrapper, in fact):
 ```bash
 $ ./libtool --mode=execute gdb --args ./src/apps/dr-count/dr-count -e -a -i test.dr -d 'doc.doc_id'
 ```

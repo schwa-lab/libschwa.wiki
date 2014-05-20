@@ -38,6 +38,5 @@ To unpack the tarball and make a `.deb` package:
 sudo apt-get install checkinstall
 cd /path/to/unpacked/tarball
 ./configure
-make
 sudo checkinstall --exclude=/selinux,/selinux/context
 ```

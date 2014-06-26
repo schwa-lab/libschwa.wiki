@@ -1,6 +1,7 @@
 ## Homebrew
 ```bash
-$ brew install https://raw.githubusercontent.com/schwa-lab/libschwa/develop/dist/libschwa.rb
+$ brew tap schwa-lab/homebrew-schwa
+$ brew install libschwa
 ```
 
 ## From source

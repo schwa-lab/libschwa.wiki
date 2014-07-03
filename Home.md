@@ -1,15 +1,15 @@
-# Schwa Lab core NLP tools (libschwa)
+# Schwa Lab core NLP tools (`libschwa`)
 
-libschwa is written in C++11, and as such, you will need a compiler that supports C++11. The autoconf macro which detects compiler support for this is `./m4/ax_cxx_compile_stdcxx_11.m4`.
+The Schwa Lab tools currently include:
 
-The distributed processing components and binaries are only built if [ZeroMQ](http://zeromq.org/) (libzmq >= 3) is found.
-
-The debug builds are linked against [gperftools](https://code.google.com/p/gperftools/wiki/GooglePerformanceTools) if they're found on the system.
+* C++ libraries and command-line apps for `docrep`, our streaming format for annotated document representation (see [Dawborn and Curran (2014)](References#docrep-streaming-format)).
+* a very fast Penn TreeBank-style tokenizer with inline, standoff or docrep output.
 
 ## For Users
 
 * [[Installing]]
-
+* [[Command-Line Apps]]
+* [[References]] to publications about these tools
 
 ## For Developers
 
@@ -21,3 +21,4 @@ The debug builds are linked against [gperftools](https://code.google.com/p/gperf
 
 * [[Docrep Wire Protocol]]
 * [[Unicode]]
+

@@ -10,7 +10,6 @@ The Schwa Lab tools currently include:
 * [[Installing]]
 * [[Command-Line Apps]]
 * [[References]] to publications about these tools
-* [[Tokenizer]]
 
 ## For Developers
 
@@ -21,5 +20,5 @@ The Schwa Lab tools currently include:
 ## Internal Documentation
 
 * [[Docrep Wire Protocol]]
+* [[Tokenizer]]
 * [[Unicode]]
-

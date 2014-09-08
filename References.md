@@ -1,6 +1,6 @@
 ## docrep streaming format
 
-Tim Dawborn and James R. Curran (2014). "Docrep: a lightweight and efficient document representation framework." In *Proceedings of COLING 2014*.
+Tim Dawborn and James R. Curran (2014). "docrep: a lightweight and efficient document representation framework." In *Proceedings of COLING 2014*.
 
 [pdf](http://aclweb.org/anthology/C/C14/C14-1072.pdf) [bib](http://aclweb.org/anthology/C/C14/C14-1072.bib)
 ## docrep command-line tools

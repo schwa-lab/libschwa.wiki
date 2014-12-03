@@ -22,6 +22,12 @@ $ make check  # Run the unit tests to make sure everything works on your system.
 $ make install
 ```
 
+## Building with clang
+The same as above, except set `CC` and `CXX` during `configure`:
+```bash
+$ ./configure CC=clang CXX=clang++
+````
+
 ## On a Schwa Lab machine
 ```bash
 $ sudo apt-get install libschwa

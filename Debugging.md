@@ -1,7 +1,7 @@
 The debug builds are linked against [gperftools](https://code.google.com/p/gperftools/wiki/GooglePerformanceTools) if they're installed on your system. If you'd like to not link against these libraries but they are installed on your system, update `./src/lib/Makefile.am` and rerun `./autoreconf.sh`.
 
 ```bash
-$ ./libtool --mode=execute env CPUPROFILE=/tmp/tim/foo.cpuprofile ./bin/foo
+$ ./libtool --mode=execute env CPUPROFILE=/tmp/foo.cpuprofile ./bin/foo
 $ ./libtool --mode=execute google-pprof --svg ./bin/foo /tmp/foo.cpuprofile > /tmp/foo.svg
 ```
 

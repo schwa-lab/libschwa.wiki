@@ -13,6 +13,13 @@ $ brew install libschwa
 ## From source
 
 Download the latest release from the [[releases page|https://github.com/schwa-lab/libschwa/releases/latest]].
+
+Autotools is required to be installed, and the depenencies listed above are optional:
+```bash
+$ brew install zeromq3 gperftools autoconf automake libtool
+```
+
+Building from source:
 ```bash
 $ tar zxf libschwa-VERSION.tar.gz
 $ cd libschwa-VERSION
